@@ -3,13 +3,13 @@ class GameModel {
 	constructor() {
 		//----BUSINESS
 		this.paperclipNumber = 0;
-		this.availableFunds = 300;
+		this.availableFunds = 0;
 		this.unsoldInventory = 0;
 		this.theRandomSellInventory;
 		//price paperclip
 		this.maxPricePerClip = 1;
-		this.pricePerClip = 0.70;
-		this.publicDemand = 30;
+		this.pricePerClip = 0.50;
+		this.publicDemand = 50;
 		//marketing
 		this.marketingLevel = 0;
 		this.costMarketingLevel = 100;
@@ -17,14 +17,14 @@ class GameModel {
 		this.clipsPerSecond = 0;
 		this.clipsThisSecond = 0;
 
-		this.inches = 5;
+		this.inches = 1000;
 		this.enoughtWire = false;
 		this.randPriceWire = 26;
 
 		this.levelAutoClippers = 0;
 		this.autoClippersCost = 20;
 		//----------
-		this.speedSoldPaperclips = 100;
+		this.speedSoldPaperclips = 1000;
 		this.speedAutoclippers = 1000;
 		this.enoughtMoney = false;
 	}
@@ -77,13 +77,14 @@ class GameModel {
 	//if can pay and click +1 lvl
 	addMarketingLevel() {
 		//compare the availableFunds with the price of marketing level
-		if(this.canPay(this.availableFunds, this.costMarketingLevel)) {
+		if(this.canPay(this.availableFunds, this.costMarketingLevel) && this.speedSoldPaperclips - 100 >=100) {
 			//incremente the Marketing level if player can pay
 			this.marketingLevel ++;
 			//deduction of the marketing in the available funds
 			this.availableFunds -= this.costMarketingLevel;
 			//increatse the costMarketingLevel
 			this.costMarketingLevel += 50;
+			this.speedSoldPaperclips -= 100;
 		}
 	}
 	getRandom(max) {
@@ -106,7 +107,7 @@ class GameModel {
 		}
 	}
 	countClipsPerSecond() {
-		this.clipsPerSecond = this.clipsThisSecond;
+		this.clipsPerSecond = this.clipsThisSecond + this.levelAutoClippers;
 		this.clipsThisSecond = 0;
 	}
 	playerHasEnoughtWire() {
