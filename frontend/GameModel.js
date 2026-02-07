@@ -4,7 +4,7 @@ class GameModel {
 		//----BUSINESS
 		this.paperclipNumber = 0;
 		this.availableFunds = 300;
-		this.unsoldInventory = 1;
+		this.unsoldInventory = 0;
 		//price paperclip
 		this.pricePerClip = 0.25;
 		this.maxPricePerClip = 1;
@@ -13,7 +13,8 @@ class GameModel {
 		this.marketingLevel = 0;
 		this.costMarketingLevel = 100;
 		//----MANUFACTURING
-		
+		this.clipsPerSecond = 0;
+		this.clipsThisSecond = 0;
 		//----------
 		this.speedSoldPaperclips = 100;
 		this.enoughtMoney = false;
@@ -23,6 +24,8 @@ class GameModel {
 	//indrement paperclip number
 	addPaperclip() {
 		this.paperclipNumber ++;
+		this.addUnsoldInventory();
+		this.clipsThisSecond ++;
 	}
 	//every time we make a paperclip it add 1 to Unsold Inventory
 	addUnsoldInventory() {
@@ -82,10 +85,14 @@ class GameModel {
 			this.theRandomNumber = gameModel.getRandom(101);
 			//if the random number < public demand = -1paperclip in inventory and price per clip in available fund
 			if(this.theRandomNumber <= this.publicDemand){
-				this.unsoldInventory -= 1;
+				this.unsoldInventory --;
 				//add the price per clip in available funds
 				this.availableFunds += this.pricePerClip;
 			}
 		}
+	}
+	countClipsPerSecond() {
+		this.clipsPerSecond = this.clipsThisSecond;
+		this.clipsThisSecond = 0;
 	}
 }

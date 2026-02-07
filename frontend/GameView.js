@@ -1,6 +1,7 @@
 // .innerHTML money, Inventory
 class GameView {
 	constructor() {
+		//----------------BUSINESS----------------
 		//button make paperclip
 		this.buttonMakePaperclip = document.getElementById("makepaperclip");
 		//the number of paperclips
@@ -18,7 +19,18 @@ class GameView {
 		this.spanMarketingLevel = document.getElementById("spanMarketingLevel");
 		this.costMarketingLevel = document.getElementById("costMarketingLevel");
 		//get the available funds
-		this.spanAvailableFunds = document.getElementById("spanAvailableFunds");		
+		this.spanAvailableFunds = document.getElementById("spanAvailableFunds");
+		//----------------Manufacturing----------------
+		//Clips per seconds
+		this.clipsPerSeconds = document.getElementById("clipsPerSeconds");	
+		this.lastCountClicksMakePaperclips = localStorage.getItem("lastCountClicksMakePaperclips");
+
+
+		//---actualy not in use
+		this.buttonWire = document.getElementById("buttonWire");
+		this.inches = document.getElementById("inches");
+		this.inchesCost = document.getElementById("inchesCost");
+
 	}
 	updateView() {
 		this.spanPaperclipNumber.innerHTML = gameModel.paperclipNumber.toFixed(0);
@@ -28,5 +40,9 @@ class GameView {
 		this.costMarketingLevel.innerHTML = gameModel.costMarketingLevel.toFixed(0);
 		this.spanMarketingLevel.innerHTML = gameModel.marketingLevel.toFixed(0);
 		this.spanAvailableFunds.innerHTML = gameModel.availableFunds.toFixed(2);
+		this.clipsPerSeconds.innerHTML = gameModel.clipsPerSecond;
+
+
+
 	}
 }

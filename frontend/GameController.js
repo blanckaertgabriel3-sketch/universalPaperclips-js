@@ -2,13 +2,20 @@
 class GameController {
 	constructor() {
 		gameView.updateView();
+		
+		this.countClicksMakePaperclips = 0;
+		this.lastCountClicksMakePaperclips = 0;
+		
+		//add a listener and setIntervals
 		this.initInput();
+		//refresh the player view with interval
+		setInterval(gameView.updateView.bind(gameView), 100);
+		setInterval(gameModel.canSoldInventory.bind(gameModel), gameModel.speedSoldPaperclips);
+		setInterval(() => gameModel.countClipsPerSecond(), 1000);
 	}
-	//add a listener for add paperclip
 	initInput() {
 		gameView.buttonMakePaperclip.addEventListener("click", () => {
 			gameModel.addPaperclip();
-			gameModel.addUnsoldInventory();
 		});
 		gameView.buttonLower.addEventListener("click", () => {
 			gameModel.lowerPricePerClip();
@@ -21,9 +28,6 @@ class GameController {
 		gameView.buttonMarketing.addEventListener("click", () => {
 			gameModel.addMarketingLevel();
 		});
-		//refresh the player view with interval
-		setInterval(gameView.updateView.bind(gameView), 100);
-		setInterval(gameModel.canSoldInventory.bind(gameModel), gameModel.speedSoldPaperclips);
 	}
 }
 
