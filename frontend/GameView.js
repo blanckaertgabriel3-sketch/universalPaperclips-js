@@ -24,12 +24,14 @@ class GameView {
 		//Clips per seconds
 		this.clipsPerSeconds = document.getElementById("clipsPerSeconds");	
 		this.lastCountClicksMakePaperclips = localStorage.getItem("lastCountClicksMakePaperclips");
-
-
-		//---actualy not in use
+		//inches
 		this.buttonWire = document.getElementById("buttonWire");
 		this.inches = document.getElementById("inches");
 		this.inchesCost = document.getElementById("inchesCost");
+		//autoClippers
+		this.buttonAutoClippers = document.getElementById("buttonAutoClippers");
+		this.levelAutoClippers = document.getElementById("levelAutoClippers");
+		this.coastAutoClippers = document.getElementById("coastAutoClippers");
 
 	}
 	updateView() {
@@ -43,6 +45,8 @@ class GameView {
 		this.clipsPerSeconds.innerHTML = gameModel.clipsPerSecond;
 		this.inches.innerHTML = gameModel.inches;
 		this.inchesCost.innerHTML = gameModel.randPriceWire.toFixed(2);
+		this.levelAutoClippers.innerHTML = gameModel.levelAutoClippers;
+		this.coastAutoClippers.innerHTML = gameModel.autoClippersCost.toFixed(0);
 
 
 

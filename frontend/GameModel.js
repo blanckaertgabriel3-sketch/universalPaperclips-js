@@ -20,8 +20,12 @@ class GameModel {
 		this.inches = 5;
 		this.enoughtWire = false;
 		this.randPriceWire = 26;
+
+		this.levelAutoClippers = 0;
+		this.autoClippersCost = 20;
 		//----------
 		this.speedSoldPaperclips = 100;
+		this.speedAutoclippers = 1000;
 		this.enoughtMoney = false;
 	}
 
@@ -121,6 +125,26 @@ class GameModel {
 			this.availableFunds -= this.randPriceWire;
 			this.inches += 5000;
 
+		}
+	}
+	addAutoClippersLevel() {
+		if(this.canPay(this.availableFunds, this.autoClippersCost)) {
+			this.levelAutoClippers ++;
+			this.availableFunds -= this.autoClippersCost;
+			this.autoClippersCost += 20;
+		}
+	}
+	autoClippers() {
+		if(this.inches >= this.levelAutoClippers) {
+			this.paperclipNumber += this.levelAutoClippers;
+			this.unsoldInventory += this.levelAutoClippers;
+			this.inches -= this.levelAutoClippers;
+			
+		}
+		else if(this.inches > 0 && this.inches < this.levelAutoClippers) {
+			this.paperclipNumber += this.inches;
+			this.unsoldInventory += this.inches;
+			this.inches = 0;
 		}
 	}
 

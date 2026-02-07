@@ -13,6 +13,7 @@ class GameController {
 		setInterval(gameModel.canSoldInventory.bind(gameModel), gameModel.speedSoldPaperclips);
 		setInterval(() => gameModel.countClipsPerSecond(), 1000);
 		setInterval(() => gameModel.getPriceForWire(), 3000);
+		setInterval(() => gameModel.autoClippers(), gameModel.speedAutoclippers);
 	}
 	initInput() {
 		gameView.buttonMakePaperclip.addEventListener("click", () => {
@@ -32,6 +33,9 @@ class GameController {
 		gameView.buttonWire.addEventListener("click", () => {
 			gameModel.buyWire();
 		});
+		gameView.buttonAutoClippers.addEventListener("click", () => {
+			gameModel.addAutoClippersLevel();
+		})
 	}
 }
 
