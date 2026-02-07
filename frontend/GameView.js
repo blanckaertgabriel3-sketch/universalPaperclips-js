@@ -41,6 +41,8 @@ class GameView {
 		this.spanMarketingLevel.innerHTML = gameModel.marketingLevel.toFixed(0);
 		this.spanAvailableFunds.innerHTML = gameModel.availableFunds.toFixed(2);
 		this.clipsPerSeconds.innerHTML = gameModel.clipsPerSecond;
+		this.inches.innerHTML = gameModel.inches;
+		this.inchesCost.innerHTML = gameModel.randPriceWire.toFixed(2);
 
 
 

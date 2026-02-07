@@ -5,26 +5,33 @@ class GameModel {
 		this.paperclipNumber = 0;
 		this.availableFunds = 300;
 		this.unsoldInventory = 0;
+		this.theRandomSellInventory;
 		//price paperclip
-		this.pricePerClip = 0.25;
 		this.maxPricePerClip = 1;
-		this.publicDemand = 75;
+		this.pricePerClip = 0.70;
+		this.publicDemand = 30;
 		//marketing
 		this.marketingLevel = 0;
 		this.costMarketingLevel = 100;
 		//----MANUFACTURING
 		this.clipsPerSecond = 0;
 		this.clipsThisSecond = 0;
+
+		this.inches = 5;
+		this.enoughtWire = false;
+		this.randPriceWire = 26;
 		//----------
 		this.speedSoldPaperclips = 100;
 		this.enoughtMoney = false;
-		this.theRandomNumber;
 	}
 
 	//indrement paperclip number
 	addPaperclip() {
-		this.paperclipNumber ++;
-		this.addUnsoldInventory();
+		if(this.playerHasEnoughtWire()) {
+			this.paperclipNumber ++;
+			this.addUnsoldInventory();
+			this.inches --;
+		}
 		this.clipsThisSecond ++;
 	}
 	//every time we make a paperclip it add 1 to Unsold Inventory
@@ -78,13 +85,16 @@ class GameModel {
 	getRandom(max) {
 		return Math.floor(Math.random() * max);
 	}
+	getRandomArbitrary(min, max) {
+		return Math.random() * (max - min) + min;
+	}
 
 	canSoldInventory() {
 		//can redude paperclip in inventory only if: More than 1 paperclip + the random is higher than the publicDemand / 2
 		if(this.unsoldInventory > 0) {
-			this.theRandomNumber = gameModel.getRandom(101);
+			this.theRandomSellInventory = gameModel.getRandom(101);
 			//if the random number < public demand = -1paperclip in inventory and price per clip in available fund
-			if(this.theRandomNumber <= this.publicDemand){
+			if(this.theRandomSellInventory <= this.publicDemand){
 				this.unsoldInventory --;
 				//add the price per clip in available funds
 				this.availableFunds += this.pricePerClip;
@@ -95,4 +105,24 @@ class GameModel {
 		this.clipsPerSecond = this.clipsThisSecond;
 		this.clipsThisSecond = 0;
 	}
+	playerHasEnoughtWire() {
+		if(this.inches > 0) {
+			this.enoughtWire = true;
+		}else {
+			this.enoughtWire = false;
+		}
+		return this.enoughtWire;
+	}
+	getPriceForWire() {
+		this.randPriceWire = gameModel.getRandomArbitrary(14, 32);
+	}
+	buyWire(){
+		if(this.canPay(this.availableFunds, this.randPriceWire)) {
+			this.availableFunds -= this.randPriceWire;
+			this.inches += 5000;
+
+		}
+	}
+
+	//add autoclipers
 }
