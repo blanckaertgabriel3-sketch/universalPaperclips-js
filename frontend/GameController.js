@@ -12,7 +12,7 @@ class GameController {
 		setInterval(gameView.updateView.bind(gameView), 100);
 		setInterval(gameModel.canSoldInventory.bind(gameModel), gameModel.speedSoldPaperclips);
 		setInterval(() => gameModel.countClipsPerSecond(), 1000);
-		setInterval(() => gameModel.getPriceForWire(), 3000);
+		setInterval(() => gameModel.getPriceForWire(), 8000);
 		setInterval(() => gameModel.autoClippers(), gameModel.speedAutoclippers);
 	}
 	initInput() {

@@ -148,6 +148,4 @@ class GameModel {
 			this.inches = 0;
 		}
 	}
-
-	//add autoclipers
 }
