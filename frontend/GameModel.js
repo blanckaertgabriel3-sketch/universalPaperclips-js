@@ -1,5 +1,5 @@
 //all the logic
-class GameModel {
+export default class GameModel {
 	constructor() {
 		//----BUSINESS
 		this.paperclipNumber = 0;
@@ -12,7 +12,7 @@ class GameModel {
 		this.publicDemand = 50;
 		//marketing
 		this.marketingLevel = 0;
-		this.costMarketingLevel = 100;
+		this.costMarketingLevel = 1;
 		//----MANUFACTURING
 		this.clipsPerSecond = 0;
 		this.clipsThisSecond = 0;
@@ -20,9 +20,9 @@ class GameModel {
 		this.inches = 1000;
 		this.enoughtWire = false;
 		this.randPriceWire = 26;
-
+		//autoclippers
 		this.levelAutoClippers = 0;
-		this.autoClippersCost = 20;
+		this.autoClippersCost = 5;
 		//----------
 		this.speedSoldPaperclips = 1000;
 		this.speedAutoclippers = 1000;
@@ -65,7 +65,7 @@ class GameModel {
 	//compare for every type of monney if the player as enought money for a feature
 	// (Player money, money needed to pay the feature)
 	canPay(moneyReference, moneyNeeded) {
-		if(moneyReference > moneyNeeded){
+		if(moneyReference >= moneyNeeded){
 			//player can pay
 			this.enoughtMoney = true;
 		}else {
@@ -83,7 +83,7 @@ class GameModel {
 			//deduction of the marketing in the available funds
 			this.availableFunds -= this.costMarketingLevel;
 			//increatse the costMarketingLevel
-			this.costMarketingLevel += 50;
+			this.costMarketingLevel += 1;
 			this.speedSoldPaperclips -= 100;
 		}
 	}
@@ -97,7 +97,7 @@ class GameModel {
 	canSoldInventory() {
 		//can redude paperclip in inventory only if: More than 1 paperclip + the random is higher than the publicDemand / 2
 		if(this.unsoldInventory > 0) {
-			this.theRandomSellInventory = gameModel.getRandom(101);
+			this.theRandomSellInventory = this.getRandom(101);
 			//if the random number < public demand = -1paperclip in inventory and price per clip in available fund
 			if(this.theRandomSellInventory <= this.publicDemand){
 				this.unsoldInventory --;
@@ -119,7 +119,7 @@ class GameModel {
 		return this.enoughtWire;
 	}
 	getPriceForWire() {
-		this.randPriceWire = gameModel.getRandomArbitrary(14, 32);
+		this.randPriceWire = this.getRandomArbitrary(14, 32);
 	}
 	buyWire(){
 		if(this.canPay(this.availableFunds, this.randPriceWire)) {
@@ -132,7 +132,7 @@ class GameModel {
 		if(this.canPay(this.availableFunds, this.autoClippersCost)) {
 			this.levelAutoClippers ++;
 			this.availableFunds -= this.autoClippersCost;
-			this.autoClippersCost += 20;
+			this.autoClippersCost += 5;
 		}
 	}
 	autoClippers() {

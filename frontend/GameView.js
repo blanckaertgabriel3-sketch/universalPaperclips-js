@@ -1,6 +1,7 @@
 // .innerHTML money, Inventory
-class GameView {
-	constructor() {
+export default class GameView {
+	constructor(gameModel) {
+		this.gameModel = gameModel;
 		//----------------BUSINESS----------------
 		//button make paperclip
 		this.buttonMakePaperclip = document.getElementById("makepaperclip");
@@ -35,18 +36,18 @@ class GameView {
 
 	}
 	updateView() {
-		this.spanPaperclipNumber.innerHTML = gameModel.paperclipNumber.toFixed(0);
-		this.spanUnsoldInventory.innerHTML = gameModel.unsoldInventory.toFixed(0);
-		this.spanPricePerClip.innerHTML = gameModel.pricePerClip.toFixed(2);
-		this.spanPubicDemand.innerHTML = gameModel.publicDemand.toFixed(0);
-		this.costMarketingLevel.innerHTML = gameModel.costMarketingLevel.toFixed(0);
-		this.spanMarketingLevel.innerHTML = gameModel.marketingLevel.toFixed(0);
-		this.spanAvailableFunds.innerHTML = gameModel.availableFunds.toFixed(2);
-		this.clipsPerSeconds.innerHTML = gameModel.clipsPerSecond;
-		this.inches.innerHTML = gameModel.inches;
-		this.inchesCost.innerHTML = gameModel.randPriceWire.toFixed(2);
-		this.levelAutoClippers.innerHTML = gameModel.levelAutoClippers;
-		this.coastAutoClippers.innerHTML = gameModel.autoClippersCost.toFixed(0);
+		this.spanPaperclipNumber.innerHTML = this.gameModel.paperclipNumber.toFixed(0);
+		this.spanUnsoldInventory.innerHTML = this.gameModel.unsoldInventory.toFixed(0);
+		this.spanPricePerClip.innerHTML = this.gameModel.pricePerClip.toFixed(2);
+		this.spanPubicDemand.innerHTML = this.gameModel.publicDemand.toFixed(0);
+		this.costMarketingLevel.innerHTML = this.gameModel.costMarketingLevel.toFixed(0);
+		this.spanMarketingLevel.innerHTML = this.gameModel.marketingLevel.toFixed(0);
+		this.spanAvailableFunds.innerHTML = this.gameModel.availableFunds.toFixed(2);
+		this.clipsPerSeconds.innerHTML = this.gameModel.clipsPerSecond;
+		this.inches.innerHTML = this.gameModel.inches;
+		this.inchesCost.innerHTML = this.gameModel.randPriceWire.toFixed(2);
+		this.levelAutoClippers.innerHTML = this.gameModel.levelAutoClippers;
+		this.coastAutoClippers.innerHTML = this.gameModel.autoClippersCost.toFixed(0);
 
 
 

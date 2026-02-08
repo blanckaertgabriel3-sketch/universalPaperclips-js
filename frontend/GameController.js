@@ -1,7 +1,9 @@
 //listeners, keydown keyup from keyboard
-class GameController {
-	constructor() {
-		gameView.updateView();
+export default class GameController {
+	constructor(gameModel, gameView) {
+		this.gameModel = gameModel;
+		this.gameView = gameView;
+		this.gameView.updateView();
 		
 		this.countClicksMakePaperclips = 0;
 		this.lastCountClicksMakePaperclips = 0;
@@ -9,37 +11,35 @@ class GameController {
 		//add a listener and setIntervals
 		this.initInput();
 		//refresh the player view with interval
-		setInterval(gameView.updateView.bind(gameView), 100);
-		setInterval(gameModel.canSoldInventory.bind(gameModel), gameModel.speedSoldPaperclips);
-		setInterval(() => gameModel.countClipsPerSecond(), 1000);
-		setInterval(() => gameModel.getPriceForWire(), 8000);
-		setInterval(() => gameModel.autoClippers(), gameModel.speedAutoclippers);
+		setInterval(this.gameView.updateView.bind(this.gameView), 100);
+		setInterval(this.gameModel.canSoldInventory.bind(this.gameModel), this.gameModel.speedSoldPaperclips);
+		setInterval(() => this.gameModel.countClipsPerSecond(), 1000);
+		setInterval(() => this.gameModel.getPriceForWire(), 8000);
+		setInterval(() => this.gameModel.autoClippers(), this.gameModel.speedAutoclippers);
 	}
 	initInput() {
-		gameView.buttonMakePaperclip.addEventListener("click", () => {
-			gameModel.addPaperclip();
+		this.gameView.buttonMakePaperclip.addEventListener("click", () => {
+			this.gameModel.addPaperclip();
 		});
-		gameView.buttonLower.addEventListener("click", () => {
-			gameModel.lowerPricePerClip();
-			gameModel.getPublicDemand();
+		this.gameView.buttonLower.addEventListener("click", () => {
+			this.gameModel.lowerPricePerClip();
+			this.gameModel.getPublicDemand();
 		});
-		gameView.buttonRaise.addEventListener("click", () => {
-			gameModel.raisePricePerClip();
-			gameModel.getPublicDemand();
+		this.gameView.buttonRaise.addEventListener("click", () => {
+			this.gameModel.raisePricePerClip();
+			this.gameModel.getPublicDemand();
 		});
-		gameView.buttonMarketing.addEventListener("click", () => {
-			gameModel.addMarketingLevel();
+		this.gameView.buttonMarketing.addEventListener("click", () => {
+			this.gameModel.addMarketingLevel();
 		});
-		gameView.buttonWire.addEventListener("click", () => {
-			gameModel.buyWire();
+		this.gameView.buttonWire.addEventListener("click", () => {
+			this.gameModel.buyWire();
 		});
-		gameView.buttonAutoClippers.addEventListener("click", () => {
-			gameModel.addAutoClippersLevel();
+		this.gameView.buttonAutoClippers.addEventListener("click", () => {
+			this.gameModel.addAutoClippersLevel();
 		})
 	}
 }
 
 
-let gameModel = new GameModel();
-let gameView = new GameView();
-let gameController = new GameController();
+
