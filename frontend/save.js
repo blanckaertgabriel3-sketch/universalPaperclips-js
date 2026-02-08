@@ -1,32 +1,40 @@
-let save = {
-	name: "Toto",
-	paperclipNumber : 1000,
-	availableFunds : 50.33,
-	unsoldInventory : 800,
-	pricePerClip : 0.95
-
-};
-function saveGame() {
-	const myJSON = JSON.stringify(save);
+export function saveGame(model) {
+	const data = {
+		//----BUSINESS
+		paperclipNumber : model.paperclipNumber,
+		availableFunds : model.availableFunds,
+		unsoldInventory : model.unsoldInventory,
+		//price paperclip
+		pricePerClip : model.pricePerClip,
+		publicDemand : model.publicDemand,
+		//marketing
+		marketingLevel : model.marketingLevel,
+		costMarketingLevel : model.costMarketingLevel,
+		//----MANUFACTURING
+	
+		inches : model.inches,
+		//autoclippers
+		levelAutoClippers : model.levelAutoClippers,
+		autoClippersCost : model.autoClippersCost,
+		//----------
+		speedSoldPaperclips : model.speedSoldPaperclips,
+		speedAutoclippers : model.speedAutoclippers,
+	};
+	const myJSON = JSON.stringify(data);
 	localStorage.setItem("test.JSON", myJSON);
 }
-function loadGame() {
-	const text = localStorage.getItem("test.JSON");
+
+
+
+export function loadGame() {
+	const text = localStorage.getItem("test.JSON");	
 	
 	if(!text) {
-		//no save found 
-		console.log("no save found; creating new save");
-		save = {
-			name: "tintin",
-			paperclipNumber : 0,
-			availableFunds : 0,
-			unsoldInventory : 0,
-			pricePerClip : 0.6
-			
-		};
+		//no data found 
+		console.log("no data found; creating new data");
+		return null;
 	}
 	const obj = JSON.parse(text);
-	console.log("obj", obj);
+	console.log("game loaded");
+	return obj;
 }
-loadGame();
-saveGame();

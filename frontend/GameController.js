@@ -1,4 +1,5 @@
-//listeners, keydown keyup from keyboard
+import {saveGame} from "./save.js"
+
 export default class GameController {
 	constructor(gameModel, gameView) {
 		this.gameModel = gameModel;
@@ -10,12 +11,19 @@ export default class GameController {
 		
 		//add a listener and setIntervals
 		this.initInput();
+		//save the game stats
+		setInterval(() => saveGame(this.gameModel), 5000);
 		//refresh the player view with interval
 		setInterval(this.gameView.updateView.bind(this.gameView), 100);
+
 		setInterval(this.gameModel.canSoldInventory.bind(this.gameModel), this.gameModel.speedSoldPaperclips);
+		//----MANUFACTURING
 		setInterval(() => this.gameModel.countClipsPerSecond(), 1000);
 		setInterval(() => this.gameModel.getPriceForWire(), 8000);
 		setInterval(() => this.gameModel.autoClippers(), this.gameModel.speedAutoclippers);
+
+		
+		console.log("Game Start");
 	}
 	initInput() {
 		this.gameView.buttonMakePaperclip.addEventListener("click", () => {
@@ -37,6 +45,10 @@ export default class GameController {
 		});
 		this.gameView.buttonAutoClippers.addEventListener("click", () => {
 			this.gameModel.addAutoClippersLevel();
+		})
+		//save the game before unload
+		window.addEventListener("beforeunload", () => {
+			saveGame(this.gameModel);
 		})
 	}
 }

@@ -1,6 +1,5 @@
-//all the logic
 export default class GameModel {
-	constructor() {
+	constructor(data = null) {
 		//----BUSINESS
 		this.paperclipNumber = 0;
 		this.availableFunds = 0;
@@ -27,6 +26,15 @@ export default class GameModel {
 		this.speedSoldPaperclips = 1000;
 		this.speedAutoclippers = 1000;
 		this.enoughtMoney = false;
+
+		// restauration depuis la sauvegarde
+		if (data) {
+			console.log("Applying save to GameModel");
+			Object.assign(this, data);
+
+			// recalcul nécessaire après chargement
+			this.getPublicDemand();
+		}
 	}
 
 	//indrement paperclip number

@@ -1,4 +1,3 @@
-// .innerHTML money, Inventory
 export default class GameView {
 	constructor(gameModel) {
 		this.gameModel = gameModel;
