@@ -32,6 +32,8 @@ export default class GameView {
 		this.buttonAutoClippers = document.getElementById("buttonAutoClippers");
 		this.levelAutoClippers = document.getElementById("levelAutoClippers");
 		this.coastAutoClippers = document.getElementById("coastAutoClippers");
+		//reset button
+		this.resetAllData = document.getElementById("resetAllData");
 
 	}
 	updateView() {

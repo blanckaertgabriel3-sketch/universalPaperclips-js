@@ -21,9 +21,6 @@ export default class GameController {
 		setInterval(() => this.gameModel.countClipsPerSecond(), 1000);
 		setInterval(() => this.gameModel.getPriceForWire(), 8000);
 		setInterval(() => this.gameModel.autoClippers(), this.gameModel.speedAutoclippers);
-
-		
-		console.log("Game Start");
 	}
 	initInput() {
 		this.gameView.buttonMakePaperclip.addEventListener("click", () => {

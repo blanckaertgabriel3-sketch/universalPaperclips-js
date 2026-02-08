@@ -35,6 +35,5 @@ export function loadGame() {
 		return null;
 	}
 	const obj = JSON.parse(text);
-	console.log("game loaded");
 	return obj;
 }

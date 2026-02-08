@@ -29,11 +29,7 @@ export default class GameModel {
 
 		// restauration depuis la sauvegarde
 		if (data) {
-			console.log("Applying save to GameModel");
 			Object.assign(this, data);
-
-			// recalcul nécessaire après chargement
-			this.getPublicDemand();
 		}
 	}
 
@@ -101,7 +97,8 @@ export default class GameModel {
 	getRandomArbitrary(min, max) {
 		return Math.random() * (max - min) + min;
 	}
-
+	//---------------------------------------------
+	//---------------------------------------------need to change this function. Sell more for more money
 	canSoldInventory() {
 		//can redude paperclip in inventory only if: More than 1 paperclip + the random is higher than the publicDemand / 2
 		if(this.unsoldInventory > 0) {
