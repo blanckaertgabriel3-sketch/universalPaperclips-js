@@ -4,6 +4,8 @@ import GameController from "./GameController.js";
 
 import { loadGame } from "./save.js";
 
+// localStorage.clear();
+
 const savedData = loadGame();
 
 let gameModel = new GameModel(savedData);
