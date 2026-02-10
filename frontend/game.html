@@ -14,44 +14,51 @@
 		</div>
 	</header>
 	<main>
-		<h1>Paperclips: <span id="spanPaperclipNumber"></span></h1>
-		<button id="makepaperclip">Make Paperclip</button>
-		<div>
-			<h1>Business</h1>
-			<p>Available Funds: $ <span id="spanAvailableFunds"></span></p>
-			<p>Unsold Inventory: <span id="unsoldInventory"></span></p>
-			<div class="flex">
-				<button id="buttonLower">lower</button>
-				<button id="buttonRaise">raise</button>
-				<p>Price per Clip: <span id="spanPricePerClip"></span></p>
+		<div id="partA">
+			<h1>Paperclips: <span id="spanPaperclipNumber"></span></h1>
+			<button id="makepaperclip">Make Paperclip</button>
+			<div>
+				<h1>Business</h1>
+				<p>Available Funds: $ <span id="spanAvailableFunds"></span></p>
+				<p>Unsold Inventory: <span id="unsoldInventory"></span></p>
+				<div class="flex">
+					<button id="buttonLower">lower</button>
+					<button id="buttonRaise">raise</button>
+					<p>Price per Clip: <span id="spanPricePerClip"></span></p>
+				</div>
+				<p>Public Demand: <span id="spanPubicDemand"></span>%</p>
+				<br>
+				<p class="bold">Increase Sell Speed</p>
+				<div class="flex">
+					<button id="buttonMarketing">Marketing </button>
+					<p>Level: <span id="spanMarketingLevel"></span>/9</p>
+				</div>
+				<p>Cost: $ <span id="costMarketingLevel"></span></p>
+				
 			</div>
-			<p>Public Demand: <span id="spanPubicDemand"></span>%</p>
-			<br>
-			<p class="bold">Increase Sell Speed</p>
-			<div class="flex">
-				<button id="buttonMarketing">Marketing </button>
-				<p>Level: <span id="spanMarketingLevel"></span>/9</p>
+			<div>
+				<h1>Manufacturing</h1>
+				<p>Clips per Second: <span id="clipsPerSeconds"></span></p>
+				<div class="flex">
+					<button id="buttonWire">Wire</button>
+					<p><span id="inches"></span> inches</p>
+	
+				</div>
+				<p>Cost: $ <span id="inchesCost"></span></p>
+				<br>
+				<div class="flex">
+					<button id="buttonAutoClippers">AutoClippers</button>
+					<span id="levelAutoClippers"></span>
+				</div>
+				<p>Cost: $  <span id="coastAutoClippers"></span></p>
 			</div>
-			<p>Cost: $ <span id="costMarketingLevel"></span></p>
-			
+			<button id="resetAllData">Reset All Data</button>
 		</div>
-		<div>
-			<h1>Manufacturing</h1>
-			<p>Clips per Second: <span id="clipsPerSeconds"></span></p>
-			<div class="flex">
-				<button id="buttonWire">Wire</button>
-				<p><span id="inches"></span> inches</p>
+		<div id="partB">
+			<canvas id="canvas">
 
-			</div>
-			<p>Cost: $ <span id="inchesCost"></span></p>
-			<br>
-			<div class="flex">
-				<button id="buttonAutoClippers">AutoClippers</button>
-				<span id="levelAutoClippers"></span>
-			</div>
-			<p>Cost: $  <span id="coastAutoClippers"></span></p>
+			</canvas>
 		</div>
-		<button id="resetAllData">Reset All Data</button>
 	</main>
 	<footer>
 

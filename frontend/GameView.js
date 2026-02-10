@@ -1,7 +1,7 @@
 export default class GameView {
 	constructor(gameModel) {
 		this.gameModel = gameModel;
-		//----------------BUSINESS----------------
+		//----------------BUSINESS
 		//button make paperclip
 		this.buttonMakePaperclip = document.getElementById("makepaperclip");
 		//the number of paperclips
@@ -20,7 +20,7 @@ export default class GameView {
 		this.costMarketingLevel = document.getElementById("costMarketingLevel");
 		//get the available funds
 		this.spanAvailableFunds = document.getElementById("spanAvailableFunds");
-		//----------------Manufacturing----------------
+		//----------------Manufacturing
 		//Clips per seconds
 		this.clipsPerSeconds = document.getElementById("clipsPerSeconds");	
 		this.lastCountClicksMakePaperclips = localStorage.getItem("lastCountClicksMakePaperclips");
@@ -34,6 +34,13 @@ export default class GameView {
 		this.coastAutoClippers = document.getElementById("coastAutoClippers");
 		//reset button
 		this.resetAllData = document.getElementById("resetAllData");
+
+
+		//----------------PARTB----------------
+		this.canvas = document.getElementById("canvas");
+		this.canvas.width = 1000;
+		this.canvas.height = 1000;
+		this.ctx = this.canvas.getContext("2d");
 
 	}
 	updateView() {
@@ -49,8 +56,51 @@ export default class GameView {
 		this.inchesCost.innerHTML = this.gameModel.randPriceWire.toFixed(2);
 		this.levelAutoClippers.innerHTML = this.gameModel.levelAutoClippers;
 		this.coastAutoClippers.innerHTML = this.gameModel.autoClippersCost.toFixed(0);
+	}
+	drawInCanvas() {
+		
+		//position
+		let x = this.canvas.width /2;
+		let y = this.canvas.height /2;
+
+		let lineWidth = 20; 
+		let lastRadius = -10;
+		let radius = lastRadius + lineWidth;
+
+		let startAngle = 0;
+		let multiple = 0.5;
+		
+		let color = [
+			"red", "pink", "orange", "brown", "purple", "green", "blue", "grey"
+		]
+		let colorIndex = 0;
+		for(let i = 0; i<11; i++) {
+			let endAngle = multiple * Math.PI;
+
+			//draw circles
+			this.ctx.beginPath();
+			this.ctx.arc(x, y, radius, startAngle, endAngle, false);
+			this.ctx.strokeStyle = color[colorIndex];
+			this.ctx.lineWidth = lineWidth;
+			this.ctx.stroke();
 
 
+			lastRadius = radius;
+			radius += this.ctx.lineWidth + 10;
+			multiple += 0.5;
+			console.log(i, color[colorIndex])
+			colorIndex ++;
+
+			if(multiple > 2) {
+				multiple = 0.5;
+			}
+			if(colorIndex >= color.length) {
+				colorIndex = 0;
+			}
+		}
+	}
+	clearCanvas() {
 
 	}
+
 }

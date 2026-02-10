@@ -1,9 +1,3 @@
-#infos {
-	background-color: #000;
-	height: 100px;
-	width: 100%;
-	color: #fff;
-}
 .flex {
 	display: flex;
 	flex-direction: row;
@@ -13,8 +7,40 @@
 }
 main button {
 	padding: 0;
-
+	
 }
 .bold {
 	font-weight: bold;
+}
+/* messages part  */
+#infos {
+	background-color: #000;
+	height: 100px;
+	width: 100%;
+	color: #fff;
+	margin-bottom: 25px;
+}
+
+/* 1 part */
+#partA {
+	border: 2px solid black;
+	padding: 20px;
+}
+/* 2nd part */
+#partB {
+	border: 2px solid black;
+	padding: 20px;
+	width: 1000px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+#partB #canvas {
+	border: 2px solid blue;
+	display: block;
+
+}
+main {
+    display: flex;
+    gap: 100px;
 }
